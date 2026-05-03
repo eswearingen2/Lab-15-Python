@@ -36,6 +36,24 @@ ax.set_ylabel("Cube of Value", fontsize=14)
 # Set the range for each axis
 ax.axis([0, 5100, 0, 5000**3 + 10_000_000_000])
 
-# Save the second plot as a separate png
+# Saves the second plot as a separate png
 plt.savefig('cubes_5000.png')
+plt.show()
+
+fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(10, 10))
+
+# Top subplot
+ax1.plot(x_values_5, y_values_5, linewidth=3)
+ax1.set_title("First 5 Cubes")
+ax1.set_xlabel("Value")
+ax1.set_ylabel("Cube of Value")
+
+# Bottom subplot
+ax2.scatter(x_values_5000, y_values_5000, c=y_values_5000, cmap=plt.cm.Reds, s=2)
+ax2.set_title("First 5000 Cubes")
+ax2.set_xlabel("Value")
+ax2.set_ylabel("Cube of Value")
+
+plt.tight_layout()
+plt.savefig('cubes_combined.png')
 plt.show()
