@@ -8,6 +8,11 @@ plt.style.use('seaborn-v0_8')
 fig, ax = plt.subplots()
 ax.plot(x_values_5, y_values_5, linewidth=3)
 
+# Set chart title and label axes
+ax.set_title("First 5 Cubes", fontsize=24)
+ax.set_xlabel("Value", fontsize=14)
+ax.set_ylabel("Cube of Value", fontsize=14)
+
 # Set size of tick labels
 ax.tick_params(axis='both', labelsize=14)
 
@@ -22,6 +27,11 @@ y_values_5000 = [x**3 for x in x_values_5000]
 fig, ax = plt.subplots()
 # Using scatter for better visualization of many points
 ax.scatter(x_values_5000, y_values_5000, c=y_values_5000, cmap=plt.cm.Blues, s=10)
+
+# Set chart title and label axes
+ax.set_title("First 5000 Cubes", fontsize=24)
+ax.set_xlabel("Value", fontsize=14)
+ax.set_ylabel("Cube of Value", fontsize=14)
 
 # Set the range for each axis
 ax.axis([0, 5100, 0, 5000**3 + 10_000_000_000])
